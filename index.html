@@ -4,31 +4,37 @@
     <meta charset="UTF-8" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="icon" type="image/webp" href="/assets/bmlogo-512.webp" />
-    <link rel="preload" as="image" href="/assets/bmlogo-768.webp" imagesrcset="/assets/bmlogo-512.webp 512w, /assets/bmlogo-768.webp 768w" imagesizes="(max-width: 768px) 256px, 384px" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/bm-96.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/bm.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/bm-180.png" />
+    <link rel="preload" as="image" type="image/avif" href="/assets/bitan-portrait.avif" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080808" />
-    <title>Bitan Mukherjee | Process Modeling, CFD & Physics-Informed ML</title>
-    <meta name="description" content="Portfolio of Bitan Mukherjee — Chemical Engineer and Computational Researcher specializing in Process Modeling, CFD Simulation, and Physics-Informed Machine Learning." />
-    <meta name="keywords" content="Bitan Mukherjee, Chemical Engineering, Process Modeling, CFD, System Simulation, Physics-Informed Neural Networks, PINNs, Hydrogen Energy" />
+    <meta name="theme-color" content="#f5f1e8" />
+    <title>Bitan Mukherjee | Engineering &amp; AI</title>
+    <meta name="description" content="Bitan Mukherjee studies chemical engineering at Jadavpur University in Kolkata. Explore his process models, CFD simulations and physics-informed AI research." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="author" content="Bitan Mukherjee" />
     <link rel="canonical" href="https://bitan.tech/" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bitan Mukherjee" />
     <meta property="og:url" content="https://bitan.tech/" />
-    <meta property="og:title" content="Bitan Mukherjee | Process Modeling, CFD & Physics-Informed ML" />
-    <meta property="og:description" content="Portfolio of Bitan Mukherjee — Chemical Engineer and Computational Researcher specializing in Process Modeling, CFD Simulation, and Physics-Informed Machine Learning." />
-    <meta property="og:image" content="https://bitan.tech/assets/bmlogo-768.webp" />
+    <meta property="og:title" content="Bitan Mukherjee | Engineering &amp; AI" />
+    <meta property="og:description" content="Bitan Mukherjee studies chemical engineering at Jadavpur University in Kolkata. Explore his process models, CFD simulations and physics-informed AI research." />
+    <meta property="og:image" content="https://bitan.tech/assets/bitan-portrait.webp" />
 
+    <meta property="og:image:alt" content="Bitan Mukherjee" />
+    <meta property="og:locale" content="en_IN" />
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:url" content="https://bitan.tech/" />
-    <meta name="twitter:title" content="Bitan Mukherjee | Process Modeling, CFD & Physics-Informed ML" />
-    <meta name="twitter:description" content="Portfolio of Bitan Mukherjee — Chemical Engineer and Computational Researcher specializing in Process Modeling, CFD Simulation, and Physics-Informed Machine Learning." />
-    <meta name="twitter:image" content="https://bitan.tech/assets/bmlogo-768.webp" />
+    <meta name="twitter:title" content="Bitan Mukherjee | Engineering &amp; AI" />
+    <meta name="twitter:description" content="Bitan Mukherjee studies chemical engineering at Jadavpur University in Kolkata. Explore his process models, CFD simulations and physics-informed AI research." />
+    <meta name="twitter:image" content="https://bitan.tech/assets/bitan-portrait.webp" />
 
+    <meta name="twitter:image:alt" content="Bitan Mukherjee" />
     <!-- Theme initialization script (prevents flash of wrong theme) -->
     <script>
       (function() {
@@ -36,47 +42,19 @@
           var saved = localStorage.getItem('portfolio_theme');
           var theme = saved === 'light' || saved === 'dark'
             ? saved
-            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            : 'light';
           document.documentElement.classList.toggle('dark', theme === 'dark');
           document.documentElement.style.colorScheme = theme;
           document.querySelector('meta[name="theme-color"]').setAttribute(
             'content',
-            theme === 'dark' ? '#080808' : '#f8fafc'
+            theme === 'dark' ? '#141412' : '#f5f1e8'
           );
         } catch (e) {
-          document.documentElement.classList.add('dark');
+          document.documentElement.classList.remove('dark');
         }
       })();
     </script>
 
-    <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Bitan Mukherjee",
-      "url": "https://bitan.tech/",
-      "sameAs": [
-        "https://www.linkedin.com/in/bitanmukherjee/",
-        "mailto:bitanm.chem.ug@jadavpuruniversity.in"
-      ],
-      "jobTitle": "Computational Engineering Researcher",
-      "affiliation": [
-        {
-          "@type": "CollegeOrUniversity",
-          "name": "Jadavpur University"
-        }
-      ],
-      "knowsAbout": [
-        "Process Modeling",
-        "System Simulation",
-        "CFD Analysis",
-        "Physics-Informed Neural Networks",
-        "Reaction Engineering",
-        "Hydrogen Energy"
-      ]
-    }
-    </script>
   </head>
   <body>
     <div id="root"></div>

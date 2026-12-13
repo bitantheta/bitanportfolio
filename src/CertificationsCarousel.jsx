@@ -64,7 +64,7 @@ export default function CertificationsCarousel({ certifications }) {
   ];
 
   return (
-    <section className="py-14 md:py-20 bg-white dark:bg-[#080808] text-slate-900 dark:text-slate-50 border-t border-slate-200 dark:border-[#242424] relative overflow-hidden transition-colors duration-300">
+    <section className="py-14 md:py-20 bg-white dark:bg-[#080808] text-slate-900 dark:text-slate-50 relative overflow-hidden transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-5 md:px-8">
 
         <p className="font-mono text-xs text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wider">

@@ -1,3 +1,4 @@
+import { Controls, Metrics } from "./components/CaseStudy";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Plotly from "plotly.js-basic-dist-min";
 
@@ -46,29 +47,6 @@ function shaftPower(Q, H) {
   return (rho * g * Q * H) / etaPump / 1000;
 }
 
-/* ===================== SLIDER ===================== */
-function Slider({ label, unit, min, max, value, onChange }) {
-  return (
-    <div className="space-y-2">
-      <div className="flex justify-between text-sm">
-        <span className="font-medium text-slate-700 dark:text-slate-200 text-xs md:text-sm">{label}</span>
-        <span className="text-slate-500 dark:text-slate-400 font-mono text-xs">
-          {value} {unit}
-        </span>
-      </div>
-      <input
-        type="range"
-        aria-label={label}
-        min={min}
-        max={max}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full accent-cyan-500 bg-slate-200 dark:bg-white/10 h-1.5 rounded-lg appearance-none cursor-pointer"
-      />
-    </div>
-  );
-}
-
 /* ===================== MAIN ===================== */
 export function Project03({ isDark = true }) {
   const plotRef = useRef(null);
@@ -88,7 +66,8 @@ export function Project03({ isDark = true }) {
     const Hsys = [];
     const Hlim = [];
 
-    for (let q = 0.04; q <= 0.09; q += 0.002) {
+    for (let i = 0; i <= 25; i++) {
+      const q = 0.04 + i * 0.002;
       Qs.push(q * 3600);
       Hsys.push(headLoss(q));
       Hlim.push((powerLimit * 1000 * etaPump) / (rho * g * q));
@@ -118,21 +97,21 @@ export function Project03({ isDark = true }) {
           y: plotData.Hsys,
           mode: "lines",
           name: "System head curve",
-          line: { color: "#06b6d4", width: 3 }
+          line: { color: isDark ? "#f5f1e8" : "#20201d", width: 3 }
         },
         {
           x: plotData.Qs,
           y: plotData.Hlim,
           mode: "lines",
           name: "Power constraint",
-          line: { color: "#f43f5e", dash: "dash", width: 2 }
+          line: { color: "#e85a20", dash: "dash", width: 2 }
         },
         {
           x: [flow_m3h],
           y: [H],
           mode: "markers",
           name: "Operating point",
-          marker: { size: 13, color: isDark ? "#ffffff" : "#0284c7", line: { color: "#06b6d4", width: 2 } }
+          marker: { size: 13, color: "#ff5100", line: { color: isDark ? "#f5f1e8" : "#20201d", width: 2 } }
         }
       ],
       {
@@ -181,160 +160,25 @@ export function Project03({ isDark = true }) {
     );
   }, [flow_m3h, H, plotData, isDark]);
 
-  return (
-    <section className="py-20 md:py-28 bg-[#f8fafc] dark:bg-[#080808] text-slate-900 dark:text-slate-50 border-t border-slate-200 dark:border-[#242424] relative overflow-hidden transition-colors duration-300">
-      {/* Ambient background glow */}
-      <div className="absolute top-1/3 left-0 w-[500px] h-[500px] bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-5 md:px-8 relative z-10">
-
-        {/* ================= HEADER ================= */}
-        <div className="mb-12 border-b border-slate-200 dark:border-[#303030] pb-8">
-
-          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-6">
-            <div>
-              <p className="font-mono text-xs text-cyan-600 dark:text-cyan-400 mb-2 uppercase flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-cyan-500 dark:bg-cyan-400 animate-pulse" />
-                PROJECT 03
-              </p>
-
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
-                Constraint-Based Pump & Pipe Design
-              </h2>
-            </div>
-
-            <a
-              href="https://github.com/Glitched404/PipeFlow_Analyzer_and_Pump_Selection_Tool"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 md:px-6 md:py-3 border border-slate-300 dark:border-[#454545] rounded-full
-                         text-sm font-medium hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-black
-                         transition-colors shrink-0 w-fit text-slate-800 dark:text-slate-50"
-            >
-              Explore the code ↗
-            </a>
-          </div>
-
-          <div className="bg-white dark:bg-[#151515] border border-slate-200 dark:border-[#303030] rounded-2xl p-6 md:p-8 border-l-4 border-l-cyan-500 shadow-sm dark:shadow-none backdrop-blur-sm">
-            <div className="text-slate-600 dark:text-slate-300 leading-relaxed space-y-4 text-base md:text-lg font-light">
-              <p>
-                This project explores pump and pipe system behavior by treating
-                flow rate, shaft power, and cavitation margin as governing
-                constraints rather than fixed outcomes.
-              </p>
-
-              <p>
-                For a given pipe geometry and roughness, the model evaluates
-                friction losses using Darcy–Weisbach with Colebrook–White
-                friction, constructs the system head curve, and compares it
-                against pump power limits to determine feasible operating points.
-              </p>
-
-              <p>
-                The resulting visualization highlights how hydraulic losses,
-                power availability, and safety margins interact to limit system
-                performance, making design trade-offs explicit rather than implicit.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* ===================== LAYOUT ===================== */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-
-          {/* LEFT */}
-          <div className="lg:col-span-4 space-y-6">
-            <div className="bg-white dark:bg-[#151515] border border-slate-200 dark:border-[#303030] rounded-2xl p-5 md:p-6 shadow-sm dark:shadow-none backdrop-blur-sm space-y-6">
-              <div>
-                <p className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Scenario Presets</p>
-                <div className="flex flex-wrap gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => { setFlow(245); setPowerLimit(25); setSafety(60); }}
-                    className="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-white/5 hover:bg-cyan-500/20 text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-300 border border-slate-200 dark:border-[#303030] transition cursor-pointer"
-                  >
-                    Nominal Design
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => { setFlow(310); setPowerLimit(38); setSafety(35); }}
-                    className="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-white/5 hover:bg-cyan-500/20 text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-300 border border-slate-200 dark:border-[#303030] transition cursor-pointer"
-                  >
-                    High Demand Flow
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => { setFlow(290); setPowerLimit(20); setSafety(85); }}
-                    className="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-white/5 hover:bg-rose-500/20 text-slate-700 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-300 border border-slate-200 dark:border-[#303030] transition cursor-pointer"
-                  >
-                    Cavitation Warning
-                  </button>
-                </div>
-              </div>
-
-              <div className="space-y-6">
-                <Slider
-                  label="Target Flow Rate"
-                  unit="m³/h"
-                  min={180}
-                  max={320}
-                  value={flow_m3h}
-                  onChange={setFlow}
-                />
-                <Slider
-                  label="Maximum Shaft Power"
-                  unit="kW"
-                  min={10}
-                  max={40}
-                  value={powerLimit}
-                  onChange={setPowerLimit}
-                />
-                <Slider
-                  label="Cavitation Safety Margin"
-                  unit="%"
-                  min={0}
-                  max={100}
-                  value={safety}
-                  onChange={setSafety}
-                />
-              </div>
-            </div>
-
-            <div className="p-6 bg-white dark:bg-[#151515] border border-slate-200 dark:border-[#303030] rounded-2xl shadow-sm dark:shadow-none backdrop-blur-sm">
-              <p className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 flex items-center justify-between">
-                <span>Operating Point Assessment</span>
-                <span className={`w-2 h-2 rounded-full ${cavitationOK ? 'bg-emerald-500' : 'bg-rose-500'} animate-pulse`} />
-              </p>
-              <div className="grid grid-cols-2 gap-3 text-sm">
-                <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-[#242424]">
-                  <span className="text-slate-500 dark:text-slate-400 text-xs block">Reynolds Number</span>
-                  <span className="font-mono text-slate-900 dark:text-slate-50 text-sm font-semibold">{Re.toExponential(2)}</span>
-                </div>
-                <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-[#242424]">
-                  <span className="text-slate-500 dark:text-slate-400 text-xs block">System Head</span>
-                  <span className="font-mono text-slate-900 dark:text-slate-50 text-sm font-semibold">{H.toFixed(2)} m</span>
-                </div>
-                <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-[#242424]">
-                  <span className="text-slate-500 dark:text-slate-400 text-xs block">Shaft Power</span>
-                  <span className="font-mono text-cyan-600 dark:text-cyan-400 text-sm font-semibold">{P.toFixed(1)} kW</span>
-                </div>
-                <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-[#242424]">
-                  <span className="text-slate-500 dark:text-slate-400 text-xs block">Cavitation Status</span>
-                  <span className={`font-mono text-xs font-semibold ${cavitationOK ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500 dark:text-rose-400'}`}>
-                    {cavitationOK ? "✓ Safe Margin" : "✕ Risk Alert"}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* RIGHT */}
-          <div className="lg:col-span-8 w-full rounded-2xl p-2 md:p-4 bg-white dark:bg-[#151515] border border-slate-200 dark:border-[#303030] shadow-sm dark:shadow-none backdrop-blur-sm overflow-hidden">
-            <div ref={plotRef} className="w-full h-[400px]" />
-          </div>
-
-        </div>
-      </div>
-    </section>
-  );
+  return <>
+    <div className="power-readout">
+      <span>Shaft power</span>
+      <strong>{P.toFixed(1)} / {powerLimit} kW</strong>
+      <meter min="0" max={powerLimit} value={Math.min(powerLimit,P)} aria-label="Power used" />
+      <span>{Math.abs(powerLimit-P).toFixed(1)} kW {P > powerLimit ? "over limit" : "remaining"}</span>
+    </div>
+    <div className="study-model">
+      <Controls presets={[["Nominal",245,25,60],["High flow",310,38,35],["High margin",290,20,85]]}
+        fields={[
+          ["Target flow",flow_m3h,setFlow,180,320,1,"m³/h"],
+          ["Shaft power limit",powerLimit,setPowerLimit,10,40,1,"kW"],
+          ["Margin setting",safety,setSafety,0,100,1,"%"],
+        ]}/>
+      <div className="study-plot" ref={plotRef} role="img" aria-label="System head and power constraint against flow rate"/>
+    </div>
+    <Metrics items={[["Reynolds number",Re.toExponential(2)],["Friction head",H.toFixed(2)+" m"],["Shaft power",P.toFixed(1)+" kW"],["Power limit",P <= powerLimit ? "Within limit" : "Exceeded"]]}/>
+    <p className="study-note">Pipe length {L} m · Diameter {D*1000} mm · Pump efficiency {etaPump*100}%. The simplified cavitation check compares {NPSH_available} m of available suction head with {(safety*0.04).toFixed(2)} m at this setting
+      ({cavitationOK ? "threshold met" : "below threshold"}). Its threshold tops out at 4 m, so the demo cannot predict cavitation onset.</p>
+  </>;
 }
