@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bitan.tech/sitemap.xml

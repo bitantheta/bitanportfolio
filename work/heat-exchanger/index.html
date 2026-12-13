@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/bm-96.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/bm.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/bm-180.png" />
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f1e8" />
+    <title>Heat exchanger design | Bitan Mukherjee</title>
+    <meta name="description" content="I compared shell-and-tube layouts to find the lowest-cost design that meets heat duty and pressure limits." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="Bitan Mukherjee" />
+    <link rel="canonical" href="https://bitan.tech/work/heat-exchanger/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bitan Mukherjee" />
+    <meta property="og:url" content="https://bitan.tech/work/heat-exchanger/" />
+    <meta property="og:title" content="Heat exchanger design | Bitan Mukherjee" />
+    <meta property="og:description" content="I compared shell-and-tube layouts to find the lowest-cost design that meets heat duty and pressure limits." />
+    <meta property="og:image" content="https://bitan.tech/assets/bitan-portrait.webp" />
+
+    <meta property="og:image:alt" content="Bitan Mukherjee" />
+    <meta property="og:locale" content="en_IN" />
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:url" content="https://bitan.tech/work/heat-exchanger/" />
+    <meta name="twitter:title" content="Heat exchanger design | Bitan Mukherjee" />
+    <meta name="twitter:description" content="I compared shell-and-tube layouts to find the lowest-cost design that meets heat duty and pressure limits." />
+    <meta name="twitter:image" content="https://bitan.tech/assets/bitan-portrait.webp" />
+
+    <meta name="twitter:image:alt" content="Bitan Mukherjee" />
+    <!-- Theme initialization script (prevents flash of wrong theme) -->
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('portfolio_theme');
+          var theme = saved === 'light' || saved === 'dark'
+            ? saved
+            : 'light';
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.style.colorScheme = theme;
+          document.querySelector('meta[name="theme-color"]').setAttribute(
+            'content',
+            theme === 'dark' ? '#141412' : '#f5f1e8'
+          );
+        } catch (e) {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+
+    <script type="module" crossorigin src="/assets/index-WMWei-r2.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CoSj9Tkr.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://bitan.tech/#bitan","@type":"Person","name":"Bitan Mukherjee","url":"https://bitan.tech/","image":"https://bitan.tech/assets/bitan-portrait.webp","description":"Chemical engineering student at Jadavpur University in Kolkata, India.","affiliation":{"@type":"CollegeOrUniversity","name":"Jadavpur University"},"sameAs":["https://www.linkedin.com/in/bitanmukherjee/","https://github.com/Glitched404"],"knowsAbout":["Chemical engineering","Process modelling","Computational fluid dynamics","Physics-informed neural networks","Hydrogen production"]},{"@id":"https://bitan.tech/#website","@type":"WebSite","name":"Bitan Mukherjee","url":"https://bitan.tech/","publisher":{"@id":"https://bitan.tech/#bitan"}},{"@type":"WebPage","@id":"https://bitan.tech/work/heat-exchanger/#page","url":"https://bitan.tech/work/heat-exchanger/","name":"Heat exchanger design | Bitan Mukherjee","isPartOf":{"@id":"https://bitan.tech/#website"},"inLanguage":"en","author":{"@id":"https://bitan.tech/#bitan"},"mainEntity":{"@type":"CreativeWork","name":"Heat exchanger design","description":"I compared shell-and-tube layouts to find the lowest-cost design that meets heat duty and pressure limits.","url":"https://bitan.tech/work/heat-exchanger/","author":{"@id":"https://bitan.tech/#bitan"}}}]}</script>
+  </head>
+  <body>
+    <div id="root"><div class="app-shell" id="top"><header class="site-nav" data-open="false"><div class="scroll-progress" aria-hidden="true"></div><a class="brand" href="/" aria-label="Bitan Mukherjee, home">BM.</a><button class="menu-toggle" aria-expanded="false" aria-controls="main-links">Menu +</button><nav id="main-links" aria-label="Main"><a aria-current="location" href="/#projects">Work</a><a href="/#experience">Experience</a><a href="/#publications">Research</a><a href="/#lab">Lab</a><a href="/#about">About</a><a href="#contact">Contact</a></nav><a href="/Resume-Bitan-Mukherjee.pdf" target="_blank" rel="noreferrer">CV ↗</a><button class="theme-switch" aria-label="Switch between light and dark themes"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path fill="currentColor" d="M10 2a8 8 0 0 1 0 16Z"></path></svg></button></header><main class="project-page"><article class="study" id="heat-exchanger" tabindex="-1" aria-labelledby="heat-exchanger-title"><div class="study-top"><span>0<!-- -->2<!-- --> / 04</span><h1 id="heat-exchanger-title">Heat exchanger design</h1><a href="https://github.com/Glitched404/Heat_Exchanger_Designer" target="_blank" rel="noreferrer">Source code<!-- --> ↗</a></div><header><h2>Inside a shell-and-tube exchanger</h2><p>My MATLAB tool tests multiple geometries. It rejects layouts that exceed the pressure budget or fail to converge, then compares capital costs across the remaining designs.</p></header><!--$--><div class="heat-steps" role="group" aria-label="Design steps"><button aria-pressed="true">0<!-- -->1<!-- --> · <!-- -->Set the duty</button><button aria-pressed="false">0<!-- -->2<!-- --> · <!-- -->Size the surface</button><button aria-pressed="false">0<!-- -->3<!-- --> · <!-- -->Check the hydraulics</button><button aria-pressed="false">0<!-- -->4<!-- --> · <!-- -->Compare layouts</button></div><div class="heat-sheet"><svg viewBox="0 0 600 320" role="img" aria-label="Shell and tube schematic highlighting the selected design step" fill="none" stroke-width="2"><g stroke="currentColor"><rect x="54" y="80" width="492" height="160" rx="64"></rect><rect x="110" y="70" width="9" height="180"></rect><rect x="490" y="70" width="9" height="180"></rect><path d="M54 160h56M182 240v20h42v-20m152 0v20h42v-20"></path></g><path stroke="var(--accent)" stroke-width="5" d="M10 122h54m-12 -10 12 10-12 10M65 197H10l12-10m-12 10 12 10M158 33v47l-10-11m10 11 10-11M441 240v47l-10-11m10 11 10-11"></path><g stroke="currentColor" stroke-width="1.5"><path d="M119 102H498a58 58 0 0 1 0 116H119"></path><path d="M119 117H498a43 43 0 0 1 0 86H119"></path><path d="M119 132H498a28 28 0 0 1 0 56H119"></path><path d="M119 147H498a13 13 0 0 1 0 26H119"></path></g><g stroke="currentColor" stroke-width="6"><path d="M190 240v-115"></path><path d="M245 80v115"></path><path d="M300 240v-115"></path><path d="M355 80v115"></path><path d="M410 240v-115"></path></g></svg><div aria-live="polite"><h5>Q = ṁ cₚ ΔT</h5><p>Start with stream temperatures, flow rates, fluid properties and fouling allowances. An energy balance gives the heat duty.</p><button>Next step →</button></div></div><dl class="study-metrics" aria-live="polite"><div><dt>Example · overall U</dt><dd>≈720 W/m²K</dd></div><div><dt>Pressure drop</dt><dd>&lt;35 kPa</dd></div><div><dt>Final change in U</dt><dd>0.8%</dd></div></dl><p class="study-note">Sample run · The first two estimates of U were 460 and 690 W/m²K. The third iteration met the convergence tolerance and the selected design stayed within budget.</p><!--/$--><nav aria-label="Heat exchanger design navigation"><a href="/#projects">↑ All projects</a><a href="/work/pump-pipe/">Pump and pipe selection<!-- --> →</a></nav></article></main><footer id="contact" aria-labelledby="contact-title"><div class="contact-line"><span>Contact</span><span>Kolkata, India</span></div><h2 id="contact-title"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=bitanmukherjeee%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Let’s talk. Compose an email to Bitan in Gmail (new tab)" title="Compose in Gmail"><span>Let’s talk<span class="contact-dot">.</span></span><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="currentColor"></circle><path d="M29 71 71 29M30 29h41v41" fill="none" stroke="#141412" stroke-width="7"></path></svg></a></h2><div class="contact-actions"><div><a class="contact-address" href="mailto:bitanmukherjeee@gmail.com">bitanmukherjeee@gmail.com</a><button type="button">Copy email</button><p role="status"></p></div><nav aria-label="Profiles and résumé"><a href="https://www.linkedin.com/in/bitanmukherjee/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/Glitched404" target="_blank" rel="noreferrer">GitHub ↗</a><a href="/Resume-Bitan-Mukherjee.pdf" target="_blank" rel="noreferrer">CV ↗</a></nav></div><div class="contact-line"><span>© <!-- -->2026<!-- --> Bitan Mukherjee</span><a href="#top">Back to top ↑</a></div></footer></div></div>
+  </body>
+</html>
